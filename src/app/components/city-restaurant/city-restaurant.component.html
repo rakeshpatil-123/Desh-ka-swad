@@ -1,0 +1,19 @@
+<div class="popular-locations-container">
+  <h2>Popular Locations</h2>
+  <p class="description">Explore top cities where food is delivered with love!</p>
+
+  <div class="city-cards" fxLayout="row wrap" fxLayoutGap="16px" fxLayoutAlign="center">
+    <mat-card
+      class="city-card"
+      *ngFor="let city of cities"
+      (click)="redirectToCity(city)"
+      role="button"
+    >
+      <div class="city-image">
+        <img src="https://imgs.search.brave.com/6PSD1chr5abqr49rbjnxfSl0ctcky4w91OIHOEM4Yw8/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMucGV4ZWxzLmNv/bS9waG90b3MvMjQw/OTM2MS9wZXhlbHMt/cGhvdG8tMjQwOTM2/MS5qcGVnP2F1dG89/Y29tcHJlc3MmY3M9/dGlueXNyZ2ImZHBy/PTEmdz01MDA" alt="{{ city }}" />
+      </div>
+      <div class="city-name">{{ city }}</div>
+    </mat-card>
+  </div>
+</div>
+

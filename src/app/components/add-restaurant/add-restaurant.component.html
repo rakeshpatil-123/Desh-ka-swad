@@ -1,0 +1,32 @@
+<div class="hero-container" fxLayout="column" fxLayoutAlign="center stretch">
+  <!-- Top Right Navigation -->
+  <mat-toolbar class="hero-toolbar" color="transparent">
+    <span class="spacer"></span>
+    <div class="toolbar-links" fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="12px">
+      <a mat-button routerLink="/add-restaurant">Add Restaurant</a>
+      <a mat-button routerLink="/login">Login</a>
+      <a mat-button routerLink="/signup">Signup</a>
+    </div>
+  </mat-toolbar>
+
+<!-- Background Image and Hero Content -->
+<div class="hero-background">
+  <div class="hero-content-wrapper">
+    <mat-card class="hero-card">
+      <mat-card-title>Ghar ka Swaad</mat-card-title>    
+      <mat-card-content>
+        <p>Experience the taste of home-cooked meals delivered to your doorstep.</p>
+      </mat-card-content>
+
+<mat-card-actions class="hero-actions" fxLayout="row" fxLayoutAlign="space-between center" fxLayoutGap="12px">
+  <a mat-button class="outlined-white" routerLink="/restaurants">View Restaurants</a>
+  <a mat-button class="outlined-white" routerLink="/pickmeal">Pick Your Meals</a>
+  <a mat-button class="outlined-white" routerLink="/order">Order Now</a>
+</mat-card-actions>
+
+    </mat-card>
+  </div>
+</div>
+
+
+<router-outlet></router-outlet>

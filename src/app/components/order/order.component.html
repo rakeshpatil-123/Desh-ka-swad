@@ -1,0 +1,56 @@
+<mat-toolbar color="primary" class="navbar" fxLayout="row" fxLayoutAlign="center center" fxLayoutGap="16px">
+  <span class="brand">🍽️ FoodZilla</span>
+  
+  <span class="spacer" fxFlex></span>
+<div class="search-container" fxLayout="row" fxLayoutGap="16px" fxLayoutAlign="center center" fxHide.lt-sm>
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search Restaurant</mat-label>
+    <input matInput [(ngModel)]="searchRestaurant" placeholder="E.g. Biryani, Pizza">
+    <button mat-icon-button matSuffix>
+      <mat-icon>search</mat-icon>
+    </button>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Location</mat-label>
+    <input matInput [(ngModel)]="searchLocation" placeholder="E.g. Indore, Delhi">
+    <button mat-icon-button matSuffix>
+      <mat-icon>location_on</mat-icon>
+    </button>
+  </mat-form-field>
+</div>
+
+</mat-toolbar>
+<div class="collection-title">
+  <h2>Explore Collections</h2>
+</div>
+<div class="card-wrapper" fxLayout="row wrap" fxLayoutGap="16px grid">
+  <mat-card *ngFor="let item of cards" class="example-card" appearance="outlined"
+            fxFlex="25" fxFlex.xs="100" fxFlex.sm="45" fxFlex.md="30">
+    <mat-card-header>
+      <div mat-card-avatar class="example-header-image"
+           [ngStyle]="{ 'background-image': 'url(https://www.zomato.com/ahmedabad/burma-burma-thaltej?zrp_bid=0&zrp_pid=14)' }">
+      </div>
+      <mat-card-title>{{ item.title }}</mat-card-title>
+      <mat-card-subtitle>{{ item.subtitle }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <img mat-card-image src="https://compiled-production-assets.homechef.com/packs/static/signUpFunnel/korean-pork-noodles-e4c838d232e19ddbe813.png" [alt]="item.title" />
+
+    <mat-card-content>
+      <p>{{ item.description }}</p>
+    </mat-card-content>
+
+ <mat-card-actions align="end">
+  <button mat-raised-button color="primary">
+    <mat-icon>thumb_up</mat-icon>
+    &nbsp;Like
+  </button>
+
+  <button mat-raised-button color="accent">
+    <mat-icon>share</mat-icon>
+    &nbsp;Share
+  </button>
+</mat-card-actions>
+  </mat-card>
+</div>

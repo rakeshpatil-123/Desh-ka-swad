@@ -1,0 +1,50 @@
+<div class="restaurant-list-container">
+  <!-- City Dropdown + Search Box -->
+  <div class="controls" fxLayout="row wrap" fxLayoutGap="16px" fxLayoutAlign="center center">
+    <!-- City Selector -->
+    <mat-form-field appearance="outline" class="city-dropdown">
+      <mat-icon matPrefix>location_on</mat-icon>
+      <mat-label>Select City</mat-label>
+      <mat-select [(value)]="selectedCity" (selectionChange)="onCityChange($event.value)">
+        <mat-option *ngFor="let city of cities" [value]="city">
+          {{ city | titlecase }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Search Input -->
+    <mat-form-field appearance="outline" class="search-box">
+      <mat-icon matPrefix>search</mat-icon>
+      <mat-label>Search restaurant in {{ city | titlecase }}</mat-label>
+      <input matInput [(ngModel)]="searchTerm" (ngModelChange)="filterRestaurants()" />
+    </mat-form-field>
+  </div>
+
+  <!-- City Title -->
+  <h2 class="city-title">Restaurants in {{ city | titlecase }}</h2>
+
+  <!-- Restaurant Cards -->
+  <div class="card-grid" *ngIf="filteredRestaurants.length > 0; else noData">
+    <mat-card class="restaurant-card" *ngFor="let r of filteredRestaurants">
+      <img mat-card-image [src]="r.image" alt="{{ r.name }}" class="restaurant-image" />
+      <mat-card-content>
+        <h3>{{ r.name }}</h3>
+        <p class="desc">{{ r.description }}</p>
+        <p class="price">₹{{ r.price }}</p>
+        <p class="address"><mat-icon>location_on</mat-icon> {{ r.address }}</p>
+
+        Rating
+        <div class="rating">
+          <ng-container *ngFor="let star of getStars(r.rating); let i = index">
+            <mat-icon color="warn">{{ star }}</mat-icon>
+          </ng-container>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- No Data Template -->
+  <ng-template #noData>
+    <p>No restaurants found for {{ city }}.</p>
+  </ng-template>
+</div>

@@ -13,6 +13,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
     provideAnimationsAsync(),
-    provideToastr({ timeOut: 2000, progressBar: true })
+    provideToastr({ timeOut: 2000, progressBar: true }), provideAnimationsAsync()
   ]
 };

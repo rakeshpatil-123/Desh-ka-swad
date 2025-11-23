@@ -1,0 +1,76 @@
+.popular-locations-container {
+  text-align: center;
+  padding: 48px 16px;
+  background-color: #fff9f4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px; // ✅ Adds vertical spacing between h2, p, and card container
+
+  h2 {
+    font-size: 2rem;
+    margin: 0;
+    color: #ff5722;
+  }
+
+  .description {
+    font-size: 1rem;
+    color: #555;
+    max-width: 600px;
+    text-align: center;
+    margin: 0 0 16px; // ✅ Bottom spacing
+  }
+}
+
+.city-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px; // ✅ Gap between city cards
+  margin-top: 16px;
+}
+
+.city-card {
+  width: 150px;
+  height: 150px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .city-image {
+    height: 100px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+
+  .city-name {
+    text-align: center;
+    padding: 10px 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #333;
+    background-color: #fefefe;
+  }
+}
